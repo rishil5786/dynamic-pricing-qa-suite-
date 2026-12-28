@@ -1,0 +1,12 @@
+TestCaseID,ReqID,Title,Technique,Preconditions,Steps,ExpectedResult,Automated
+TC-001,REQ-01,Base rate on weekday with low occupancy,Equivalence Partitioning,Unit capacity=10; booked=2,Call calculatePrice for Monday check-in,Nightly rate equals base rate; no surge rules applied,Yes (JUnit)
+TC-002,REQ-02,Occupancy below 80% boundary (70%),Boundary Value Analysis,Unit capacity=10; booked=7,Call calculatePrice for Monday check-in,Nightly rate equals base rate (no surge),Yes (JUnit)
+TC-003,REQ-02,Occupancy at 80% boundary,Boundary Value Analysis,Unit capacity=10; booked=8,Call calculatePrice for Monday check-in,Nightly rate = baseRate * 1.20; HIGH_OCCUPANCY_SURGE applied,Yes (JUnit)
+TC-004,REQ-02,Occupancy at 90% boundary,Boundary Value Analysis,Unit capacity=10; booked=9,Call calculatePrice for Monday check-in,Nightly rate = baseRate * 1.35; HIGH_OCCUPANCY_SURGE applied,Yes (JUnit)
+TC-005,REQ-03,Weekend surge combined with 80% occupancy,Decision Table,Unit capacity=10; booked=8,Call calculatePrice for Friday check-in,Nightly rate = baseRate * 1.20 * 1.15,Yes (JUnit)
+TC-006,REQ-01,Reject check-out date equal to check-in date,Boundary Value Analysis,Valid unitCode,Call calculatePrice with checkOut == checkIn,IllegalArgumentException thrown / HTTP 400,Yes (JUnit)
+TC-007,REQ-05,Create booking via REST API and verify SQL row,API + DB Integration,H2/MySQL DB running; DELUXE capacity=5,POST /api/bookings with 2 units; query bookings table,HTTP 201 Created; SQL row exists with status CONFIRMED,Yes (REST Assured)
+TC-008,REQ-04,Reject overbooking via REST API,Negative Testing,SUITE capacity=3,POST /api/bookings requesting 4 units,HTTP 409 Conflict; 0 rows inserted in bookings table,Yes (REST Assured)
+TC-009,REQ-05,Cancel booking via DELETE and verify SQL update,API + DB Integration,Confirmed booking exists,DELETE /api/bookings/{id}; query bookings table,HTTP 200 OK; SQL status updated to CANCELLED,Yes (REST Assured)
+TC-010,REQ-06,End-to-end quote and booking in browser,E2E (Selenium),App running on localhost,Open portal -> Select STANDARD -> Get Quote -> Submit booking,Confirmation banner shows Booking ID and CONFIRMED status,Yes (Selenium)
+TC-011,REQ-06,Overbooking error banner in browser UI,E2E Negative (Selenium),App running on localhost,Open portal -> Select SUITE -> Enter 10 units -> Submit,Red error banner displays Insufficient capacity,Yes (Selenium)

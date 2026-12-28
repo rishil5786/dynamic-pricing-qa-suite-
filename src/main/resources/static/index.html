@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RevOptima — Revenue Optimization & Booking</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>RevOptima</h1>
+        <p class="subtitle">Hospitality &amp; Car Park Dynamic Pricing Portal</p>
+    </header>
+
+    <section class="card">
+        <h2>1. Check Availability &amp; Dynamic Quote</h2>
+        <div class="form-grid">
+            <div>
+                <label for="unitCode">Room / Parking Zone</label>
+                <select id="unitCode" name="unitCode"></select>
+            </div>
+            <div>
+                <label for="checkIn">Check-in Date</label>
+                <input type="date" id="checkIn" name="checkIn">
+            </div>
+            <div>
+                <label for="checkOut">Check-out Date</label>
+                <input type="date" id="checkOut" name="checkOut">
+            </div>
+        </div>
+        <button id="getQuoteBtn" type="button">Get Dynamic Quote</button>
+
+        <div id="quoteResult" class="quote-box hidden">
+            <h3>Live Price Quote</h3>
+            <p><strong>Unit:</strong> <span id="quoteUnitName"></span></p>
+            <p><strong>Nightly Rate:</strong> $<span id="quoteNightlyRate"></span> (Base: $<span id="quoteBaseRate"></span>)</p>
+            <p><strong>Nights:</strong> <span id="quoteNights"></span> | <strong>Total Price:</strong> $<span id="quoteTotalPrice"></span></p>
+            <p><strong>Available Units:</strong> <span id="quoteAvailable"></span> | <strong>Applied Rules:</strong> <span id="quoteRules"></span></p>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>2. Complete Reservation</h2>
+        <form id="bookingForm">
+            <div class="form-grid">
+                <div>
+                    <label for="guestName">Guest Name</label>
+                    <input type="text" id="guestName" placeholder="Jane Doe" required>
+                </div>
+                <div>
+                    <label for="guestEmail">Guest Email</label>
+                    <input type="email" id="guestEmail" placeholder="jane@example.com" required>
+                </div>
+                <div>
+                    <label for="unitsBooked">Units</label>
+                    <input type="number" id="unitsBooked" value="1" min="1" required>
+                </div>
+            </div>
+            <button id="bookNowBtn" type="submit">Confirm Booking</button>
+        </form>
+
+        <div id="confirmationBanner" class="alert success hidden"></div>
+        <div id="errorBanner" class="alert error hidden"></div>
+    </section>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
